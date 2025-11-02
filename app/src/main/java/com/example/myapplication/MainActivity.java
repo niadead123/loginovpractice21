@@ -1,0 +1,41 @@
+package com.example.myapplication;
+
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.os.Bundle;
+import androidx.fragment.app.DialogFragment;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+
+class CustomDialogFragment extends DialogFragment {
+
+    @NonNull
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+
+        AlertDialog.Builder builder=new AlertDialog.Builder(getActivity());
+        return builder
+                .setTitle("Диалоговое окно")
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setView(R.layout.dialog)
+                .setPositiveButton("OK", null)
+                .setNegativeButton("Отмена", null)
+                .create();    }
+}
+}
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    public void onCreate(Bundle savedInstance) {
+        super.onCreate(savedInstance);
+        setContentView(R.layout.activity_main);
+    }
+
+    public void showDialog(View v) {
+
+        CustomDialogFragment dialog = new CustomDialogFragment();
+        dialog.show(getSupportFragmentManager(), "custom");
+    }
+}
